@@ -1,0 +1,81 @@
+#include <iostream>  // Biblioteca para entrada/salida (cout, cin)
+#include <cmath>  // Biblioteca para funciones matemáticas (sqrt)
+#include <iomanip>  // Biblioteca para formateo de salida (setprecision)
+using namespace std;  // Usar el espacio de nombres estándar
+
+int main() {  // Función principal del programa
+    int opcion;  // Variable para almacenar la opción del menú
+    
+    cout << "=== MENÚ DE EJERCICIOS ===" << endl;  // Mostrar título del menú
+    cout << "1. Descomposición de Divisas" << endl;  // Opción 1
+    cout << "2. Intercambio (Swap)" << endl;  // Opción 2
+    cout << "3. Nómina con Deducciones" << endl;  // Opción 3
+    cout << "4. Área del Triángulo (Fórmula de Herón)" << endl;  // Opción 4
+    cout << "5. Inversión de Dígitos" << endl;  // Opción 5
+    cout << "Selecciona una opción (1-5): ";  // Solicitar entrada del usuario
+    cin >> opcion;  // Leer la opción ingresada
+    
+    switch(opcion) {  // Evaluar la opción seleccionada
+        case 1: {  // Si opción es 1
+            cout << "\n=== Ejercicio 1: Descomposición de Divisas ===" << endl;  // Título
+            int cantidad = 58;  // Cantidad de dinero a descomponer
+            int billetes20 = cantidad / 20;  // Calcular billetes de $20
+            int resto1 = cantidad % 20;  // Resto después de dividir por 20
+            int billetes10 = resto1 / 10;  // Calcular billetes de $10
+            int resto2 = resto1 % 10;  // Resto después de dividir por 10
+            int billetes5 = resto2 / 5;  // Calcular billetes de $5
+            int monedas1 = resto2 % 5;  // Monedas restantes de $1
+            cout << billetes20 << " billetes de $20, " << billetes10 << " billete de $10, "
+                 << billetes5 << " billete de $5 y " << monedas1 << " monedas de $1" << endl;  // Mostrar resultado
+            break;  // Salir del switch
+        }
+        case 2: {  // Si opción es 2
+            cout << "\n=== Ejercicio 2: Intercambio ===" << endl;  // Título
+            int A = 5, B = 10;  // Declarar e inicializar variables A y B
+            cout << "Antes: A=" << A << ", B=" << B << endl;  // Mostrar valores antes del intercambio
+            swap(A, B);  // Intercambiar los valores de A y B
+            cout << "Después: A=" << A << ", B=" << B << endl;  // Mostrar valores después del intercambio
+            break;  // Salir del switch
+        }
+        case 3: {  // Si opción es 3
+            cout << "\n=== Ejercicio 3: Nómina ===" << endl;  // Título
+            double valorHora = 15.5;  // Valor por hora trabajada
+            int horasTrabajadas = 160;  // Horas totales trabajadas
+            double salarioBruto = valorHora * horasTrabajadas;  // Calcular salario bruto
+            double retencionFuente = salarioBruto * 0.12;  // Retención en la fuente (12%)
+            double seguridadSocial = salarioBruto * 0.05;  // Aporte a seguridad social (5%)
+            double salarioNeto = salarioBruto - retencionFuente - seguridadSocial;  // Salario final
+            cout << fixed << setprecision(2);  // Formato: números con 2 decimales
+            cout << "Salario Bruto: $" << salarioBruto << endl;  // Mostrar salario bruto
+            cout << "Retención en la fuente (12%): $" << retencionFuente << endl;  // Mostrar retención
+            cout << "Seguridad Social (5%): $" << seguridadSocial << endl;  // Mostrar seguridad social
+            cout << "Salario Neto: $" << salarioNeto << endl;  // Mostrar salario neto
+            break;  // Salir del switch
+        }
+        case 4: {  // Si opción es 4
+            cout << "\n=== Ejercicio 4: Área del Triángulo ===" << endl;  // Título
+            double a = 5, b = 6, c = 7;  // Lados del triángulo
+            double s = (a + b + c) / 2;  // Semiperímetro (fórmula de Herón)
+            double area = sqrt(s * (s - a) * (s - b) * (s - c));  // Calcular área con fórmula de Herón
+            cout << fixed << setprecision(2);  // Formato: números con 2 decimales
+            cout << "Lados: " << a << ", " << b << ", " << c << endl;  // Mostrar lados
+            cout << "Área del triángulo: " << area << endl;  // Mostrar área calculada
+            break;  // Salir del switch
+        }
+        case 5: {  // Si opción es 5
+            cout << "\n=== Ejercicio 5: Inversión de Dígitos ===" << endl;  // Título
+            int numero = 729;  // Número a invertir
+            int centenas = numero / 100;  // Extraer dígito de centenas
+            int decenas = (numero / 10) % 10;  // Extraer dígito de decenas
+            int unidades = numero % 10;  // Extraer dígito de unidades
+            int numeroInvertido = unidades * 100 + decenas * 10 + centenas;  // Invertir dígitos
+            cout << "Número original: " << numero << endl;  // Mostrar número original
+            cout << "Número invertido: " << numeroInvertido << endl;  // Mostrar número invertido
+            break;  // Salir del switch
+        }
+        default:  // Si ninguna opción coincide
+            cout << "Opción no válida" << endl;  // Mostrar mensaje de error
+    }
+    
+    return 0;  // Finalizar el programa con código de éxito
+}
